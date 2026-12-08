@@ -51,3 +51,17 @@ Limits: 20 PRs/pass, 30-minute intake cap, 50 changed data files, 1,000 records 
 5. In weekly supervised maintenance, run `npm run freshness` and `npm run claims` (the latter needs an authorized GitHub token), inspect task progress, and verify links safely. Monthly, assess outcomes and burden.
 
 GitHub issue-based intake failure/recovery reporting is implemented and observed. Independent missed-run alerts are not configured. Same-platform alerts cannot establish coverage during a complete GitHub outage. Do not enable a paid runner, expand credentials or resume model authentication as an implied remedy for queue delays.
+
+## December 8 — collection recovered after inactivity disablement
+
+GitHub reported both Google intake workflows as `disabled_inactivity` during
+supervised review. Both were re-enabled without changing credentials or permissions.
+Manual recovery runs [mission 48106460570](https://github.com/yvlabs/scripture-for-everyone/actions/runs/48106460570)
+and [Workshop 48106385940](https://github.com/yvlabs/scripture-workshop/actions/runs/48106385940)
+succeeded, each reporting `processed:0` and no results. Both PR queues and the
+public receipt listing were empty. No contribution was merged or rejected.
+
+This proves manual recovery, not resumed scheduled execution or fifteen-minute
+latency. The next scheduled runs remain to be observed; repository inactivity
+can interrupt collection again. Daily substantive review still requires the
+desktop app/workstation. No hosted model authentication or new spending enabled.
